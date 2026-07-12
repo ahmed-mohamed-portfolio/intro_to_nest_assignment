@@ -6,6 +6,8 @@ import { userModel } from 'src/common/model';
 import { userRepository } from 'src/common/repository';
 import { createClient } from 'redis';
 import { cacheService } from 'src/common/modules/services/cache.service';
+import { EmailService } from 'src/common/modules/services/email.service';
+import { securityService } from 'src/common/modules/security/security.service';
 
 @Module({
   imports: [userModel],
@@ -30,6 +32,8 @@ import { cacheService } from 'src/common/modules/services/cache.service';
     AuthenticationService,
     userRepository,
     cacheService,
+    EmailService,
+    securityService,
   ],
   exports: ['REDIS_CLIENT'],
 })
