@@ -1,16 +1,7 @@
 // import { z } from 'zod';
 // import { signinSchema, signupSchema } from '../authentication.validation';
 
-import {
-  IsEmail,
-  IsOptional,
-  IsString,
-  IsStrongPassword,
-  MaxLength,
-  Min,
-  MinLength,
-  ValidateIf,
-} from 'class-validator';
+import { IsEmail, IsOptional, IsString, IsStrongPassword, MaxLength, Min, MinLength, ValidateIf } from 'class-validator';
 
 // export type signinDto = z.infer<typeof signinSchema.body>;
 
@@ -24,12 +15,6 @@ export class signinDto {
 
   @IsStrongPassword()
   password!: string;
-
-  @ValidateIf((data: any) => {
-    return Boolean(data.password);
-  })
-  @IsMatch(['password'])
-  confirmpassword!: string;
 }
 
 export class signupDto extends signinDto {
@@ -46,4 +31,10 @@ export class signupDto extends signinDto {
   phone?: string;
   @Min(18)
   age!: number;
+
+  @ValidateIf((data: any) => {
+    return Boolean(data.password);
+  })
+  @IsMatch(['password'])
+  confirmpassword!: string;
 }

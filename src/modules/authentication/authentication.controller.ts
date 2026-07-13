@@ -1,6 +1,7 @@
 import { AuthenticationService } from './authentication.service';
-import { Body, Controller, Param, Post, Query, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Param, Post, Query, Req, UsePipes, ValidationPipe } from '@nestjs/common';
 import { signinDto, signupDto } from './dto/authentication.dto';
+import type { Request } from 'express';
 
 @UsePipes(
   new ValidationPipe({
@@ -41,6 +42,7 @@ export class AuthenticationController {
   login(
     // @Body(new CustomValidationPipePipe<signinDto>(signinSchema.body))
     // body: signinDto,
+    @Req() req: Request,
     @Body(
       new ValidationPipe({
         stopAtFirstError: true,
@@ -51,9 +53,8 @@ export class AuthenticationController {
     Body: signinDto,
   ) {
     console.log(Body);
-
-    return { message: 'done', Body };
-    // const result = this.authenticationService.signin(body);
-    // return result;
+    let host = `${req.protocol}://${req.host}`;
+    const result = this.authenticationService.login(Body, host);
+    return result;
   }
 }

@@ -1,11 +1,13 @@
+import { TokenService } from './../../common/modules/security/token.service';
 import { securityService } from './../../common/modules/security/security.service';
 import { EmailService } from './../../common/modules/services/email.service';
-import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { signinDto, signupDto } from './dto/authentication.dto';
 import { IUser } from 'src/common/interfaces';
 import { userRepository } from 'src/common/repository';
 import { cacheService } from 'src/common/modules/services/cache.service';
 import EventEmitter from 'events';
+import { ProviderEnum } from 'src/common/enums';
 
 @Injectable()
 export class AuthenticationService {
@@ -14,6 +16,7 @@ export class AuthenticationService {
     private readonly redis: cacheService,
     private readonly emailService: EmailService,
     private readonly securityService: securityService,
+    private readonly tokenService: TokenService,
   ) {}
 
   async signup(body: signupDto): Promise<IUser> {
@@ -63,7 +66,20 @@ export class AuthenticationService {
     return users.toJSON();
   }
 
-  signin(body: signinDto) {
-    return { message: 'signin done', body };
+  async login(data: signinDto, issuer: string) {
+    let { email, password } = data;
+    let existUser = await this.userRepository.findOne({ email, provider: ProviderEnum.system });
+    console.log('existUser', existUser);
+
+    if (existUser) {
+      let isMatched = await this.securityService.compareHash({ plaintext: password, cipherText: existUser.password });
+
+      if (isMatched) {
+        let { accessToken, refreshToken } = await this.tokenService.generateToken(existUser, issuer);
+        return { existUser, accessToken, refreshToken };
+      }
+    }
+
+    throw new NotFoundException('user not found');
   }
 }

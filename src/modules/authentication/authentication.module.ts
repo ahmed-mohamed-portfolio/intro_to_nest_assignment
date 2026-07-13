@@ -8,6 +8,8 @@ import { createClient } from 'redis';
 import { cacheService } from 'src/common/modules/services/cache.service';
 import { EmailService } from 'src/common/modules/services/email.service';
 import { securityService } from 'src/common/modules/security/security.service';
+import { JwtService } from '@nestjs/jwt';
+import { TokenService } from 'src/common/modules/security/token.service';
 
 @Module({
   imports: [userModel],
@@ -34,6 +36,8 @@ import { securityService } from 'src/common/modules/security/security.service';
     cacheService,
     EmailService,
     securityService,
+    JwtService,
+    TokenService,
   ],
   exports: ['REDIS_CLIENT'],
 })
