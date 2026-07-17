@@ -38,3 +38,22 @@ export class signupDto extends signinDto {
   @IsMatch(['password'])
   confirmpassword!: string;
 }
+
+
+export class signUpWithGmail {
+
+  @IsString()
+  credential!: string;
+  @IsString()
+
+  clientId!: string
+  @IsString()
+
+  g_csrf_token!: string
+  @IsString()
+
+  select_by!: string
+  @IsString()
+
+  client_id!: string
+}

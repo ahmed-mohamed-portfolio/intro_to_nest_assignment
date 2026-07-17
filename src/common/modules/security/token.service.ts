@@ -4,9 +4,10 @@ import { userRepository } from 'src/common/repository';
 import { JwtPayload } from './../../../../node_modules/@types/jsonwebtoken/index.d';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { cacheService } from '../services/cache.service';
-import { ObjectId } from 'mongoose';
+import { HydratedDocument, ObjectId } from 'mongoose';
 import { GenderEnum, ProviderEnum, RoleEnum } from 'src/common/enums';
 import crypto from 'node:crypto';
+import { IUser } from 'src/common/interfaces';
 
 export interface existuser {
   _id: ObjectId;
@@ -40,7 +41,7 @@ export class TokenService {
     this.JWT_USER_REFRESH_SIGNATURE = this.configService.get<string>('JWT_USER_REFRESH_SIGNATURE') as string;
   }
 
-  async generateToken(existUser: existuser, issuer: string): Promise<{ accessToken: string; refreshToken: string }> {
+  async generateToken(existUser: HydratedDocument<IUser>, issuer: string): Promise<{ accessToken: string; refreshToken: string }> {
     let audience: string | undefined = undefined;
     let signature: string | undefined = undefined;
     let refreshSignature: string | undefined = undefined;

@@ -54,9 +54,9 @@ export class user implements IUser {
 
   @Prop({
     type: String,
-    //   required: function () {
-    //     return this.provider === ProviderEnum.system;
-    //   },
+    required: function (this: HydratedDocument<IUser>) {
+      return this.provider === ProviderEnum.system;
+    },
   })
   password?: string;
   @Prop({ type: Number, default: GenderEnum.male })
