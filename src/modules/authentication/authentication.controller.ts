@@ -1,5 +1,6 @@
+import { AuthenticationGuard } from './../../common/guard/authentication.guard';
 import { AuthenticationService } from './authentication.service';
-import { Body, ConflictException, Controller, Param, Post, Query, Req, Res, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, ConflictException, Controller, Param, Post, Query, Req, Res, UseGuards, UsePipes, ValidationPipe } from '@nestjs/common';
 import { signinDto, signupDto, signUpWithGmail } from './dto/authentication.dto';
 import type { Request, Response } from 'express';
 
@@ -10,6 +11,7 @@ import type { Request, Response } from 'express';
     forbidNonWhitelisted: true,
   }),
 )
+// @UseGuards(AuthenticationGuard)
 @Controller('users')
 export class AuthenticationController {
   constructor(private readonly authenticationService: AuthenticationService) { }
@@ -58,8 +60,6 @@ export class AuthenticationController {
     return result;
   }
 
-
-
   getCookieValue(req: Request, key: string) {
     const cookies = req.headers.cookie
     if (!cookies) {
@@ -75,9 +75,6 @@ export class AuthenticationController {
 
     return null
   }
-
-
-
 
   @Post('/signup/gmail')
   async signUpWithGmail(@Req() req: Request, @Res({ passthrough: true }) res: Response, @Body() body: signUpWithGmail) {
@@ -117,5 +114,56 @@ export class AuthenticationController {
 
     return res.redirect("http://localhost:4200/timeLine")
   }
+
+
+
+  @UseGuards(AuthenticationGuard)
+  @Post('/logout')
+  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    await this.authenticationService.logOut(req.userId, req.jti)
+
+
+
+    res.clearCookie("accessToken", {
+      httpOnly: false,
+      sameSite: 'lax',
+      secure: false,
+      path: "/"
+    });
+
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: false,
+      path: "/"
+    });
+
+
+    return { message: 'logged out successfully', status: 200 }
+  }
+
+
+  // router.post("/logout", authentication, async (req: Request, res: Response) => {
+
+  //     await authService.logOut(req.userId, req.jti)
+
+
+  //     res.clearCookie("accessToken", {
+  //         httpOnly: false,
+  //         sameSite: 'lax',
+  //         secure: false,
+  //         path: "/"
+  //     });
+
+  //     res.clearCookie("refreshToken", {
+  //         httpOnly: true,
+  //         sameSite: 'lax',
+  //         secure: false,
+  //         path: "/"
+  //     });
+  //     return SuccessResponse({ res, message: 'logged out successfully', status: 200 })
+
+  // })
+
 
 }

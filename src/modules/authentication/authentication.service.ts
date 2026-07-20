@@ -86,9 +86,6 @@ export class AuthenticationService {
     throw new NotFoundException('user not found');
   }
 
-
-
-
   async VerifyGoogleAccount(idToken: string) {
     const client = new OAuth2Client()
     const ticket = await client.verifyIdToken({
@@ -163,6 +160,25 @@ export class AuthenticationService {
     let data = { user, accessToken, refreshToken }
 
     return { message: "user added", status: 201, data }
+  }
+
+
+
+  async logOut(userId: string, jti: string) {
+
+    let addToken = await this.redis.set({
+      key: `RevokeToken::${userId}::${jti}`,
+      value: jti,
+      ttl: 31536000
+    })
+
+
+    if (!addToken) {
+      throw new BadRequestException("cant add token")
+    }
+
+    return addToken
+
   }
 
 }
