@@ -143,27 +143,4 @@ export class AuthenticationController {
   }
 
 
-  // router.post("/logout", authentication, async (req: Request, res: Response) => {
-
-  //     await authService.logOut(req.userId, req.jti)
-
-
-  //     res.clearCookie("accessToken", {
-  //         httpOnly: false,
-  //         sameSite: 'lax',
-  //         secure: false,
-  //         path: "/"
-  //     });
-
-  //     res.clearCookie("refreshToken", {
-  //         httpOnly: true,
-  //         sameSite: 'lax',
-  //         secure: false,
-  //         path: "/"
-  //     });
-  //     return SuccessResponse({ res, message: 'logged out successfully', status: 200 })
-
-  // })
-
-
 }
