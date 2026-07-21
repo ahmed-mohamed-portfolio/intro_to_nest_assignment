@@ -1,3 +1,4 @@
+import { Reflector } from '@nestjs/core';
 import { BadRequestException, CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { TokenService } from '../modules/security/token.service';
@@ -21,6 +22,7 @@ export class AuthenticationGuard implements CanActivate {
   constructor(private readonly tokenService: TokenService
     , private readonly userRepository: userRepository
     , private readonly cacheService: cacheService
+    , private readonly reflector: Reflector
   ) { }
   async canActivate(
     context: ExecutionContext,
@@ -29,6 +31,7 @@ export class AuthenticationGuard implements CanActivate {
 
 
     console.log(context.getType(), context.getHandler(), context.getClass());
+    console.log('reflector', this.reflector.getAllAndOverride<string>('tokenType', [context.getHandler(), context.getClass()]));
 
     if (context.getType() == 'http') {
 

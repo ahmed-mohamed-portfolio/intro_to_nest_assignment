@@ -1,8 +1,9 @@
 import { AuthenticationGuard } from './../../common/guard/authentication.guard';
 import { AuthenticationService } from './authentication.service';
-import { Body, ConflictException, Controller, Param, Post, Query, Req, Res, UseGuards, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, ConflictException, Controller, Param, Post, Query, Req, Res, SetMetadata, UseGuards, UsePipes, ValidationPipe } from '@nestjs/common';
 import { signinDto, signupDto, signUpWithGmail } from './dto/authentication.dto';
 import type { Request, Response } from 'express';
+// import { TokenTypeEnum } from 'src/common/enums';
 
 @UsePipes(
   new ValidationPipe({
@@ -116,7 +117,7 @@ export class AuthenticationController {
   }
 
 
-
+  @SetMetadata('tokenType', 'access')
   @UseGuards(AuthenticationGuard)
   @Post('/logout')
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
