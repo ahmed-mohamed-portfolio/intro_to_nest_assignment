@@ -6,6 +6,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthenticationModule } from './modules/authentication/authentication.module';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Connection } from 'mongoose';
+import { shardAuthModule } from './common/module/shared.module';
 
 @Module({
   imports: [
@@ -38,11 +39,11 @@ import { Connection } from 'mongoose';
       }),
       inject: [ConfigService],
     }),
-
+    shardAuthModule,
     AuthenticationModule,
     UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
