@@ -1,6 +1,5 @@
 import { Reflector } from '@nestjs/core';
 import { BadRequestException, CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
-import { Observable } from 'rxjs';
 import { TokenService } from '../modules/security/token.service';
 import { userRepository } from '../repository';
 import { cacheService } from '../modules/services/cache.service';
